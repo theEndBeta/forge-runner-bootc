@@ -1,0 +1,10 @@
+{
+  "autoLogin": true,
+  "disposition": "user",
+  "enforcePasswordPolicy": false,
+  "homeDirectory": "/var/home/runner",
+  "shell": "/usr/bin/bash",
+  "uid": 2001,
+  "gid": 2001,
+  "userName": "runner"
+}

@@ -1,0 +1,80 @@
+[settings]
+lockfile_mode = "generate"
+lockfile = true
+idiomatic_version_file_enable_tools = ["python"]
+experimental = true
+
+[settings.python]
+uv_venv_auto = "create|source"
+
+[oci]
+from = "localhost:5000/sandbox:v0.0.1"
+tag = "{{ vars.tag }}"
+user = "1000:1000"
+user_id = 1000
+
+[vars]
+version = "v0.0.1"
+repo = "localhost:5000/kilo-sbx/forge-runner"
+tag = "{{ vars.repo }}:{{ vars.version }}"
+sbx_name = "kilo-forge-runner"
+oci_dir = "mise-oci"
+
+runner_ver = "v0.0.1"
+runner_repo = "localhost:5000/forge-runner-bootc"
+runner_tag = "{{ vars.runner_repo }}:{{ vars.runner_ver }}"
+
+[tools]
+"github:bootc-dev/bcvk" = "0.22"
+
+# [tools."github:superradcompany/microsandbox"]
+# version = "0.7"
+
+[tasks.runner-build]
+description = "Build the runner_image - {{ vars.runner_tag }}"
+run = "podman build -f ./Containerfile -t {{ vars.runner_tag }}"
+sources = [
+  "Containerfile",
+  "download_runner.sh",
+  "cloud-init/**",
+  "scripts/**",
+  "system/**",
+  "systemd/**",
+  "userdb/**",
+]
+
+[tasks.runner-push]
+description = "Push the runner image - {{ vars.runner_tag }}"
+depends = ["runner-build"]
+run = "podman push {{ vars.runner_tag }}"
+
+[tasks.runner-test]
+description = "Run an ephemeral VM from the runner image - {{ vars.runner_tag }}"
+run = "bcvk ephemeral run-ssh {{ vars.runner_tag }}"
+
+# [tasks.msb-run]
+# description = "Run the sandbox as microvm - {{ vars.sbx_name }}"
+# env = { "MSB_CONFIG_PATH" = "$HOME/.config/microsandbox/config.json" }
+# usage = '''
+# flag "--replace" help="Force recreate sandbox"
+# '''
+# run = '''
+# msb run \
+#   --conf=sandbox.yml \
+#   {{ "--replace" if usage.replace else "" }} \
+#   --name {{ vars.sbx_name }}
+# '''
+
+# [tasks.msb-start]
+# description = "Run the sandbox microvm (if exists) - {{ vars.sbx_name }}"
+# run = "msb start {{ vars.sbx_name }}"
+
+# [tasks.msb-rm]
+# description = "Remove the sandbox microvm (if exists) - {{ vars.sbx_name }}"
+# env = { "MSB_CONFIG_PATH" = "$HOME/.config/microsandbox/config.json" }
+# run = "msb rm {{ vars.sbx_name }}"
+
+# [tasks.msb-stop]
+# description = "Remove the sandbox microvm (if exists) - {{ vars.sbx_name }}"
+# env = { "MSB_CONFIG_PATH" = "$HOME/.config/microsandbox/config.json" }
+# run = "msb stop {{ vars.sbx_name }}"

@@ -1,0 +1,16 @@
+[Unit]
+Description=Setup users at first boot
+After=multi-user.target
+ConditionPathExists=!/var/home/vesu
+ConditionPathExists=!/var/home/runner
+ConditionPathExists=!/var/lib/systemd/linger/runner
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/mkhomedir_helper vesu
+ExecStart=/usr/sbin/mkhomedir_helper runner
+ExecStart=/usr/sbin/loginctl enable-linger "runner"
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Enable Podman socket for runner user
+ConditionFirstBoot=true
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/systemctl --user -M runner@.host enable --now podman.socket
+
+[Install]
+WantedBy=multi-user.target
