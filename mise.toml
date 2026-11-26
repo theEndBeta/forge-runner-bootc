@@ -14,15 +14,17 @@ user = "1000:1000"
 user_id = 1000
 
 [vars]
-version = "v0.0.1"
-repo = "localhost:5000/kilo-sbx/forge-runner"
-tag = "{{ vars.repo }}:{{ vars.version }}"
+registry = "forge.larkspur.casa/theendbeta"
+
+sbx_ver = "v0.0.1"
+sbx_image = "forge-runner-sbx"
+sbx_tag = "{{ vars.registry }}/{{ vars.sbx_image }}:{{ vars.sbx_ver }}"
 sbx_name = "kilo-forge-runner"
 oci_dir = "mise-oci"
 
 runner_ver = "v0.0.1"
-runner_repo = "localhost:5000/forge-runner-bootc"
-runner_tag = "{{ vars.runner_repo }}:{{ vars.runner_ver }}"
+runner_image = "forge-runner-bootc"
+runner_tag = "{{ vars.registry }}/{{ vars.runner_image }}:{{ vars.runner_ver }}"
 
 [tools]
 "github:bootc-dev/bcvk" = "0.22"
