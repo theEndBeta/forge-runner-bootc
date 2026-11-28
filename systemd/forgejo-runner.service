@@ -5,7 +5,7 @@ Documentation=https://forgejo.org/docs/latest/admin/actions/
 After=podman.service
 
 [Service]
-Environment="CREDENTIALS_DIRECTORY=/run/forgejo/"
+Environment="CREDENTIALS_DIRECTORY=/etc/forgejo/tokens"
 ExecStart=/usr/local/bin/forgejo-runner daemon -c /etc/forgejo/runner-config.yml
 ExecReload=/bin/kill -s HUP $MAINPID
 

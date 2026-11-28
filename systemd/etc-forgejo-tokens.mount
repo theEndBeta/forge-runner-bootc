@@ -1,0 +1,15 @@
+# /etc/systemd/system/run-forgejo.mount
+[Unit]
+Description=Virtiofs mount of tag "tokens" at /etc/forgejo/tokens
+After=systemd-tmpfiles-setup.service
+Requires=systemd-tmpfiles-setup.service
+
+[Mount]
+What=tokens
+Where=/etc/forgejo/tokens
+Type=virtiofs
+Options=defaults
+TimeoutSec=15
+
+[Install]
+WantedBy=multi-user.target

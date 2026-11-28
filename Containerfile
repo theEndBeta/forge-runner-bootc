@@ -28,7 +28,9 @@ RUN --mount=type=cache,id=cachednf,target="/var/cache/libdnf5" \
 
 # config
 COPY --chmod=0644 ./system/skel/ /etc/skel/
+COPY --chmod=0644 ./system/sshd_config_99-systemd-userdbd.conf /etc/ssh/sshd_config.d/99-systemd-userdbd.conf
 
+RUN mkdir --parents --mode=0754 /etc/forgejo/tokens && chgrp -R 2001 /etc/forgejo
 COPY --chmod=0644 ./runner-config.yml /etc/forgejo/runner-config.yml
 
 # Firewall zone and service
@@ -52,14 +54,11 @@ RUN systemctl enable \
   firstboot-setup.service \
   podman.service \
   podman-clean-transient.service \
-  podman.socket \
   podman-auto-update.timer \
-  forgejo-podman-enable.service \
   forgejo-runner.service
 
-# RUN systemctl --user -M runner@ enable --now podman.socket
-
-# RUN rm /var/{log,cache,lib}/* -rf
+# enable podman socket globally
+RUN systemctl --global enable podman.socket
 
 # CLEAN & CHECK
 RUN bootc container lint

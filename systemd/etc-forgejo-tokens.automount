@@ -1,0 +1,11 @@
+# /etc/systemd/system/run-forgejo.automount
+[Unit]
+Description=Automount virtiofs tag "tokens" at /etc/forgejo/tokens
+
+[Automount]
+Where=/etc/forgejo/tokens
+DirectoryMode=0755
+TimeoutIdleSec=300
+
+[Install]
+WantedBy=multi-user.target
