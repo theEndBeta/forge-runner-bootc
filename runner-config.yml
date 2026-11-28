@@ -272,3 +272,7 @@ server:
   # `runner.fetch_interval` is used. Note that Forgejo Runner might enforce a
   # minimum value for certain instances like Codeberg.
   connections:
+    forgejo:
+      url: https://forge.larkspur.casa/
+      uuid: c6cd1bcc-cb54-4794-bcad-b9f725b0b503
+      token_url: file:$CREDENTIALS_DIRECTORY/forgejo.token
