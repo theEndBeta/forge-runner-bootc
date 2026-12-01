@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: quay.io/podman/stable:latest@sha256:sha256:1d280cfab8e4cdaa221229c121f681c67463fbd82ad2fa6d13fdcf91c6fc747e v6.1
+      image: quay.io/podman/stable:latest@sha256:sha256:1d280cfab8e4cdaa221229c121f681c67463fbd82ad2fa6d13fdcf91c6fc747e # v6.1
       # image: quay.io/podman/stable:latest@sha256:0fc96fb9fe0450ec5d96e91f622fde04c2e92aba6eaedc89a3ff20f14a27cdd5 # v6
     steps:
       # quay.io/podman/stable ships neither git nor node -> JS actions would die
