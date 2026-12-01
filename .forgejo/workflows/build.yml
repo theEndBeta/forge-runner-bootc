@@ -9,8 +9,17 @@ jobs:
     container:
       image: quay.io/podman/stable:latest@sha256:0fc96fb9fe0450ec5d96e91f622fde04c2e92aba6eaedc89a3ff20f14a27cdd5
     steps:
-      - name: Setup node
-        uses: https://data.forgejo.org/actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      # quay.io/podman/stable ships neither git nor node -> JS actions would die
+      # with "Unable to locate executable file: node". Install them once here.
+      - name: Install git and node
+        run: |
+          id
+          set -eu
+          if command -v node >/dev/null && command -v git >/dev/null; then
+            node --version; exit 0
+          fi
+          dnf install -y --setopt=install_weak_deps=False --nodocs git nodejs
+          node --version && git --version
       - name: Checkout
         uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Build image
