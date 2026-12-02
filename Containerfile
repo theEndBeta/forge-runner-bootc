@@ -24,7 +24,8 @@ RUN --mount=type=cache,id=cachednf,target="/var/cache/libdnf5" \
   just \
   wget \
   git \
-  fish
+  fish \
+  nodejs
 
 # config
 COPY --chmod=0644 ./system/skel/ /etc/skel/
