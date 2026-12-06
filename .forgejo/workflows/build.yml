@@ -1,27 +1,54 @@
-on: [push, workflow_dispatch]
+name: Build and push image
+on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - ../../README.md
+      - ../../mise.*
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: "build-${{ forgejo.ref }}"
+  cancel-in-progress: true
+
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo All good!
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: quay.io/podman/stable:latest@sha256:1d280cfab8e4cdaa221229c121f681c67463fbd82ad2fa6d13fdcf91c6fc747e # v6.1
-      # image: quay.io/podman/stable:latest@sha256:0fc96fb9fe0450ec5d96e91f622fde04c2e92aba6eaedc89a3ff20f14a27cdd5 # v6
+    runs-on: host
     steps:
-      # quay.io/podman/stable ships neither git nor node -> JS actions would die
-      # with "Unable to locate executable file: node". Install them once here.
-      - name: Install git and node
-        run: |
-          id
-          set -eu
-          if command -v node >/dev/null && command -v git >/dev/null; then
-            node --version; exit 0
-          fi
-          dnf install -y --setopt=install_weak_deps=False --nodocs git nodejs
-          node --version && git --version
       - name: Checkout
         uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Build image
-        run: podman --storage-driver vfs build --isolation chroot -f ./Containerfile
+        run: |
+          set -eu
+
+          tag="${FORGEJO_REF_NAME//\//-}"
+
+          podman build \
+            -f ./Containerfile \
+            -t "${FORGEJO_REPOSITORY}-bootc:$tag" \
+            --label "org.opencontainers.image.source=${FORGEJO_SERVER_URL}/${FORGEJO_REPOSITORY}"
+
+          podman images --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+
+      - name: Podman login
+        run: |
+          printf '%s' "$FORGEJO_TOKEN" \
+            | podman login -u "$FORGEJO_ACTOR" --password-stdin "$registry"
+
+      - name: Push image
+        if: forgejo.event_name == 'push'
+        run: |
+          set -eu
+
+          app="${FORGEJO_REPOSITORY,,}-bootc"
+          registry="${FORGEJO_SERVER_URL#https://}"
+          image="$registry/$app"  # registry paths must be lowercase
+          tag="${FORGEJO_REF_NAME//\//-}"
+
+          podman tag "$app:$tag" "$image:$tag"
+          podman push "$image:$tag"
+          if [ "$FORGEJO_REF_NAME" = "main" ]; then
+            podman tag "$app:$tag" "$image:latest"
+            podman push "$image:latest"
+          fi
