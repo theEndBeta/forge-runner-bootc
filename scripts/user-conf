@@ -2,8 +2,9 @@
 
 users=("runner" "vesu")
 
-range=65536
-base=1000001
+# range = minimum for podman rootless, doubled to allow for nested podman
+range=$((65536 * 2))
+base=100001
 
 for idx in "${!users[@]}"; do
   echo "${users[$idx]}:$((base + (range * idx))):$range" >>/etc/subuid

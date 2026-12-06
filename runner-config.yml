@@ -79,6 +79,10 @@ runner:
       backend: docker
       backend-options:
         image: docker.io/node@sha256:f8e5d4bb28fa55c74f1345166a082a10b7c68f22304350c1ce0d18358ae94996 # lts
+    podman-in-podman:
+      backend: docker
+      backend-options:
+        image: quay.io/podman/stable:v6.1@sha256:0fc96fb9fe0450ec5d96e91f622fde04c2e92aba6eaedc89a3ff20f14a27cdd5 # v6.1
 
 cache:
   #
@@ -202,7 +206,7 @@ container:
   # Only takes effect if "network" is set to "".
   enable_ipv6: false
   # Whether to use privileged mode or not when launching task containers (privileged mode is required for Docker-in-Docker).
-  privileged: false
+  privileged: true
   # And other options to be used when the container is started (e.g., --volume /etc/ssl/certs:/etc/ssl/certs:ro).
   options:
   # The parent directory of a job's working directory.
@@ -217,7 +221,7 @@ container:
   # If you want to allow any volume, please use the following configuration:
   # valid_volumes:
   #   - '**'
-  valid_volumes: []
+  valid_volumes: ["/dev/fuse"]
   # Overrides the docker host set by the DOCKER_HOST environment variable, and mounts on the job container.
   # If "-" or "", no docker host will be mounted in the job container
   # If "automount", an available docker host will automatically be found and mounted in the job container (e.g., /var/run/docker.sock).
