@@ -83,6 +83,10 @@ runner:
       backend: docker
       backend-options:
         image: quay.io/podman/stable:v6.1@sha256:0fc96fb9fe0450ec5d96e91f622fde04c2e92aba6eaedc89a3ff20f14a27cdd5 # v6.1
+    fedora-45-host:
+      backend: host
+    podman-build:
+      backend: host
 
 cache:
   #
