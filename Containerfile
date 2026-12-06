@@ -30,8 +30,11 @@ RUN --mount=type=cache,id=cachednf,target="/var/cache/libdnf5" \
 # config
 COPY --chmod=0644 ./system/skel/ /etc/skel/
 COPY --chmod=0644 ./system/sshd_config_99-systemd-userdbd.conf /etc/ssh/sshd_config.d/99-systemd-userdbd.conf
+COPY --chmod=0644 ./system/etc-containers-storage.conf /etc/containers/storage.conf
+COPY --chmod=0644 ./system/etc-tmpfilesd-containers.conf /etc/tmpfiles.d/containers.conf
 
-RUN mkdir --parents --mode=0754 /etc/forgejo/tokens && chgrp -R 2001 /etc/forgejo
+RUN mkdir --parents --mode=0754 /etc/forgejo/tokens \
+  && chgrp -R 2001 /etc/forgejo
 COPY --chmod=0644 ./runner-config.yml /etc/forgejo/runner-config.yml
 
 # Firewall zone and service
