@@ -31,11 +31,6 @@ jobs:
 
           podman images --format '{{.Repository}}:{{.Tag}} {{.Size}}'
 
-      - name: Podman login
-        run: |
-          printf '%s' "$FORGEJO_TOKEN" \
-            | podman login -u "$FORGEJO_ACTOR" --password-stdin "${FORGEJO_SERVER_URL}"
-
       - name: Push image
         if: forgejo.event_name == 'push'
         run: |
@@ -45,6 +40,9 @@ jobs:
           registry="${FORGEJO_SERVER_URL#https://}"
           image="$registry/$app"  # registry paths must be lowercase
           tag="${FORGEJO_REF_NAME//\//-}"
+
+          printf '%s' "$FORGEJO_TOKEN" \
+            | podman login -u "$FORGEJO_ACTOR" --password-stdin "${FORGEJO_SERVER_URL}"
 
           podman tag "$app:$tag" "$image:$tag"
           podman push "$image:$tag"
