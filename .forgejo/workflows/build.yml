@@ -34,7 +34,7 @@ jobs:
       - name: Podman login
         run: |
           printf '%s' "$FORGEJO_TOKEN" \
-            | podman login -u "$FORGEJO_ACTOR" --password-stdin "$registry"
+            | podman login -u "$FORGEJO_ACTOR" --password-stdin "${FORGEJO_SERVER_URL}"
 
       - name: Push image
         if: forgejo.event_name == 'push'
