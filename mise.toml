@@ -28,6 +28,7 @@ runner_tag = "{{ vars.registry }}/{{ vars.runner_image }}:{{ vars.runner_ver }}"
 
 [tools]
 "github:bootc-dev/bcvk" = "0.22"
+pre-commit = "latest"
 
 # [tools."github:superradcompany/microsandbox"]
 # version = "0.7"

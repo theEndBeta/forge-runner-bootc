@@ -3,8 +3,9 @@ on:
   push:
     branches: ["main"]
     paths-ignore:
-      - ../../README.md
-      - ../../mise.*
+      - README.md
+      - mise.*
+      - .pre-commit-config.yaml
     tags: ["v*"]
   workflow_dispatch:
 
