@@ -7,6 +7,9 @@ on:
       - mise.*
       - .pre-commit-config.yaml
     tags: ["v*"]
+  schedule:
+    - cron: "00 23 * * *"
+      timezone: America/New_York
   workflow_dispatch:
 
 enable-openid-connect: true
@@ -52,7 +55,7 @@ jobs:
             | podman login -u "jwt" --password-stdin "${FORGEJO_SERVER_URL}"
 
       - name: Push image
-        if: forgejo.event_name == 'push'
+        if: contains(fromJSON('["push", "schedule"]'), forgejo.event_name)
         run: |
           set -eu
 
