@@ -59,9 +59,9 @@ jobs:
         run: |
           set -eu
 
-          app="${FORGEJO_REPOSITORY,,}-bootc"
+          app="${FORGEJO_REPOSITORY,,}-bootc"  # registry paths must be lowercase
           registry="${FORGEJO_SERVER_URL#https://}"
-          image="$registry/$app"  # registry paths must be lowercase
+          image="$registry/$app"
           tag="${FORGEJO_REF_NAME//\//-}"
 
           podman tag "$app:$tag" "$image:$tag"
