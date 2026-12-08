@@ -61,6 +61,10 @@ RUN systemctl enable \
   podman-auto-update.timer \
   forgejo-runner.service
 
+# Work around issues with bootc (https://github.com/bootc-dev/bootc/issues/2402
+# Should be fixed with bootc 1.18
+RUN systemctl mask boot.automount
+
 # enable podman socket globally
 RUN systemctl --global enable podman.socket
 
