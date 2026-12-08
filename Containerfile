@@ -38,7 +38,7 @@ RUN mkdir --parents --mode=0754 /etc/forgejo/tokens \
 COPY --chmod=0644 ./runner-config.yml /etc/forgejo/runner-config.yml
 
 # Firewall zone and service
-COPY --chmod=0644 ./systemd/ /usr/lib/systemd/system/
+COPY --chmod=0644 ./systemd/ /etc/systemd/system/
 
 # Set up user namespace sub{u,g}id
 COPY --chmod=0755 ./scripts/user-conf /tmp/user-conf
