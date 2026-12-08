@@ -59,6 +59,7 @@ RUN systemctl enable \
   podman.service \
   podman-clean-transient.service \
   podman-auto-update.timer \
+  podman-image-prune.timer \
   forgejo-runner.service
 
 # Work around issues with bootc (https://github.com/bootc-dev/bootc/issues/2402

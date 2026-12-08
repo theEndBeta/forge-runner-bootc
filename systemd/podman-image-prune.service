@@ -1,0 +1,10 @@
+[Unit]
+Description=Prune container images older than 36 hours
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=runner
+Group=runner
+ExecStart=/usr/bin/podman image prune --filter until=36h --all --force
